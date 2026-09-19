@@ -101,8 +101,17 @@ export default function Footer() {
               <Link href="/terms" className="hover:text-white transition-colors">الشروط والأحكام</Link>
             </div>
           </div>
-          <div className="text-xs md:text-sm text-white/40 mt-4 md:mt-2 text-center">
-            تم التصميم والتطوير بواسطة <a href="https://NasharHub.com" target="_blank" rel="noopener noreferrer" className="text-accent hover:text-white transition-colors font-medium mx-1" dir="ltr">NasharHub.com</a>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-center shadow-lg">
+            <span className="text-sm md:text-base text-white/70">تم التصميم والتطوير بواسطة</span>
+            <a
+              href="https://NasharHub.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-10 items-center justify-center rounded-full bg-accent px-5 py-2 text-base md:text-lg font-extrabold text-white shadow-[0_8px_24px_rgba(0,0,0,0.25)] transition-all hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+              dir="ltr"
+            >
+              NasharHub.com
+            </a>
           </div>
         </div>
       </div>
