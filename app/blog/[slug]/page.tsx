@@ -59,6 +59,13 @@ export default async function BlogPostPage(
     { name: post.title, url: `/blog/${post.slug}` },
   ];
 
+  const termsForLinks = new Set(String(post.title).split(/[^\u0621-\u064A]+/).filter(word => word.length > 3));
+  const suggestedReading = BLOG_POSTS
+    .filter(item => item.slug !== post.slug)
+    .map(item => ({ item, score: String(item.title).split(/[^\u0621-\u064A]+/).filter(word => termsForLinks.has(word)).length }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3);
+
   return (
     <>
       <Script
@@ -126,6 +133,14 @@ export default async function BlogPostPage(
           </div>
           
         </div>
+      {suggestedReading.length > 0 && (
+          <nav aria-label="مقالات إضافية" className="my-8 border-t pt-6">
+            <h2 className="mb-4 text-xl font-bold">اقرأ أيضًا</h2>
+            <ul className="space-y-3">{suggestedReading.map(({ item }) => (
+              <li key={item.slug}><Link className="underline underline-offset-4" href={'/blog/' + item.slug}>{item.title}</Link></li>
+            ))}</ul>
+          </nav>
+        )}
       </article>
     </>
   );
